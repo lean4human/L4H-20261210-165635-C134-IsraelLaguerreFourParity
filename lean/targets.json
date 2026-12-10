@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165635-C134-IsraelLaguerreFourParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, are the reduced numerator $a_n$ and the positive reduced denominator $b_n$ of $L_n(4)$ both odd? A160627 asks about $a_n$, and A160628 asks about $b_n$.",
+          "title": "Israel’s parity conjectures for the numerator and denominator of Laguerre values at four",
+          "value": "The two OEIS sequences record the reduced components of the same rational value. Their joint oddness asks whether every such value is a 2-adic unit."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，$L_n(4)$ 的既约分子 $a_n$ 和正的既约分母 $b_n$ 是否均为奇数？A160627 问的是 $a_n$ 的奇性，A160628 问的是 $b_n$ 的奇性。",
+          "title": "Israel 关于拉盖尔多项式在 4 处取值的分子与分母奇偶性猜想",
+          "value": "这两个 OEIS 数列分别记录同一有理数的既约分子与分母。两者均为奇数等价于每个这样的取值都是 2 进单位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "OEIS A160627 and A160628, COMMENTS, Robert Israel’s 29 March 2018 conjectures “Conjecture: all terms are odd.”",
+        "path": "README.md",
+        "prior_credit": "Robert Israel proposed the two conjectures in 2018. In a 30 September 2026 comment on A160627, he credited Wenlin Zhang and Haobo Ma with the AI-assisted proof. Their cited Trureturing theorem proves both conjectures.",
+        "revision": "e4fc1e43020009e2431c0eb5bdb467695d16bb71",
+        "sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b"
+      },
+      "state": "preparing",
+      "target_digest": "8ab12a4917a28d9c6ca550faecd66b22ad0a797a469f9b0266eb200b4fb88e34"
+    }
+  }
 }
