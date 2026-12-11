@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nL_n(4)=\\sum_{k=0}^{n}\\binom{n}{k}\\frac{(-4)^k}{k!}\n$$",
+      "id": "laguerre-value-at-four",
+      "lean_fragment": "def israelLaguerreAtFour (n : ℕ) : ℚ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (Nat.choose n k : ℚ) * (-4 : ℚ) ^ k / (Nat.factorial k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L_n(4)=a_n/b_n$ in lowest terms, where $a_n\\in\\mathbb Z$, $b_n\\in\\mathbb Z_{>0}$, and $\\gcd(|a_n|,b_n)=1$.",
+      "id": "reduced-rational-components",
+      "lean_fragment": "Odd (israelLaguerreAtFour n).num ∧ Odd (israelLaguerreAtFour n).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, are the reduced numerator $a_n$ and the positive reduced denominator $b_n$ of $L_n(4)$ both odd? A160627 asks about $a_n$, and A160628 asks about $b_n$.",
+      "id": "numerator-odd",
+      "lean_fragment": "∀ n : ℕ, Odd (israelLaguerreAtFour n).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, are the reduced numerator $a_n$ and the positive reduced denominator $b_n$ of $L_n(4)$ both odd? A160627 asks about $a_n$, and A160628 asks about $b_n$.",
+      "id": "denominator-odd",
+      "lean_fragment": "∀ n : ℕ, Odd (israelLaguerreAtFour n).num ∧ Odd (israelLaguerreAtFour n).den",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e4fc1e43020009e2431c0eb5bdb467695d16bb71",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the ordinary Laguerre value at four by its finite rational sum and states both original oddness conjectures for every nonnegative degree.",
+      "credit": "Robert Israel proposed both conjectures on 29 March 2018. His 30 September 2026 comment on A160627 credits Wenlin Zhang and Haobo Ma with the AI-assisted proof. Their pinned TrureTuring theorem covers both sequences.",
+      "motivation": "The two OEIS sequences record the reduced numerator and denominator of the same Laguerre value. Oddness of both components would make every such value a 2-adic unit.",
+      "statement": "For every nonnegative integer $n$, are the reduced numerator $a_n$ and the positive reduced denominator $b_n$ of $L_n(4)$ both odd? A160627 asks about $a_n$, and A160628 asks about $b_n$.",
+      "title": "Israel’s parity conjectures for the numerator and denominator of Laguerre values at four"
+    },
+    "zh": {
+      "contribution": "用有限有理数和定义普通拉盖尔多项式在 4 处的值，并对每个非负次数陈述原文的分子与分母奇性猜想。",
+      "credit": "Robert Israel 于 2018 年 3 月 29 日提出两条猜想。他于 2026 年 9 月 30 日在 A160627 的评论中将 AI 辅助证明归功于 Wenlin Zhang 和 Haobo Ma。固定版本的 TrureTuring 定理覆盖两条数列。",
+      "motivation": "两条 OEIS 数列分别记录同一拉盖尔取值的既约分子与分母。两者均为奇数等价于每个这样的有理数都是 2 进单位。",
+      "statement": "对每个非负整数 $n$，$L_n(4)$ 的既约分子 $a_n$ 和正的既约分母 $b_n$ 是否均为奇数？A160627 问的是 $a_n$ 的奇性，A160628 问的是 $b_n$ 的奇性。",
+      "title": "Israel 关于拉盖尔多项式在 4 处取值的分子与分母奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165635-C134-IsraelLaguerreFourParity",
+  "review_scope": {
+    "boundary_cases": "Degree zero is included and its sole summand has value one because the binomial coefficient, the zeroth power and zero factorial each equal one.",
+    "correspondence": {
+      "conclusion": "For every natural degree, the signed reduced numerator is odd and the positive reduced denominator is odd.",
+      "correspondence": "Finset.range (n + 1) represents the inclusive range from zero to n. The universal binder distributes over the two oddness obligations, giving exactly the two OEIS claims.",
+      "definitions": "The original Mathematica entry names the ordinary Laguerre value at four. The PARI and Magma entries give the same binomial sum used in Lean. Reduced components are Rat.num and Rat.den.",
+      "hypotheses": "The only variable is the nonnegative degree n. Four is the fixed evaluation point, and lowest terms and positive denominator specify the canonical fraction.",
+      "reviewer": "site-review-vI9vuUveabtLYMv0qRHI2Kf7VNBNUovU2HTc7cCkg0o",
+      "scope": "Both Robert Israel conjectures of 29 March 2018 are included. The later credit comes from the A160627 notice and the pinned TrureTuring theorem covers the conjunction.",
+      "source_statement": "The COMMENTS of A160627 and A160628 each state that all terms are odd. The NAME fields specify the numerator and denominator respectively."
+    },
+    "dependencies": "The target uses the Mathlib import shown in the frozen Lean file for rational arithmetic, finite sums, binomial coefficients, factorials and parity. The pinned theorem is the proof reference.",
+    "domains": "Degree and summation index are natural numbers. The value is rational, its numerator is an integer, and its denominator is a positive natural number interpreted as an integer in the source prose.",
+    "nonvacuity": "Every natural degree determines a finite exact rational sum and canonical reduced components. At zero the pair is (1, 1), and at one the pair is (−3, 1).",
+    "preparer": "site-publication-e4fc1e43020009e2431c0eb5bdb467695d16bb71",
+    "reviewer": "site-review-vI9vuUveabtLYMv0qRHI2Kf7VNBNUovU2HTc7cCkg0o",
+    "source_sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b",
+    "target_digest": "8ab12a4917a28d9c6ca550faecd66b22ad0a797a469f9b0266eb200b4fb88e34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "OEIS A160627 and A160628, COMMENTS, Robert Israel’s 29 March 2018 conjectures “Conjecture: all terms are odd.”",
+    "path": "README.md",
+    "prior_credit": "Robert Israel proposed the two conjectures in 2018. In a 30 September 2026 comment on A160627, he credited Wenlin Zhang and Haobo Ma with the AI-assisted proof. Their cited Trureturing theorem proves both conjectures.",
+    "revision": "e4fc1e43020009e2431c0eb5bdb467695d16bb71",
+    "sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b"
+  },
+  "source_digest": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b",
+  "sources": {
+    "README.md": {
+      "sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Padics.PadicVal.Basic\n\nopen scoped BigOperators\n\n/-- The value of the ordinary Laguerre polynomial of degree n at four. -/\ndef israelLaguerreAtFour (n : ℕ) : ℚ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (Nat.choose n k : ℚ) * (-4 : ℚ) ^ k / (Nat.factorial k : ℚ)\n\n/-- Oddness of both reduced components for every degree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd (israelLaguerreAtFour n).num ∧ Odd (israelLaguerreAtFour n).den\n",
+    "state": "preparing",
+    "target_digest": "8ab12a4917a28d9c6ca550faecd66b22ad0a797a469f9b0266eb200b4fb88e34"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the range contains just k=0. For each n the upper endpoint k=n is included, and the constant term k=0 uses 0! = 1.",
+      "clause": "laguerre-value-at-four",
+      "conclusion": "The frozen display and Lean define the same rational L_n(4) used by both OEIS sequences before taking reduced components.",
+      "definitions": "The PARI and Magma programs for A160627 use choose(n,k) times the kth power of the negative base −4 divided by k factorial. Lean casts the coefficients and factorials to the rationals.",
+      "dependencies": "The original Laguerre name is confirmed by A160627 NAME and PROG. Lean uses rational arithmetic, Finset.sum, Nat.choose and Nat.factorial from the frozen Mathlib import.",
+      "hypotheses": "The source uses the ordinary Laguerre polynomial and fixes the argument at four. A natural degree suffices to define the sum and each factorial is positive.",
+      "nonvacuity": "The finite sum is defined for every natural n and every term has a nonzero factorial denominator, including the constant term.",
+      "quantifiers": "Every degree n is natural. For each n, the index k ranges over the naturals from zero through n, exactly the members of Finset.range (n + 1).",
+      "scope_and_credit": "This is the normalization of the shared value at four. G. C. Greubel supplied the formula programs cited in A160627, and Robert Israel proposed the two parity claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization yields denominator one at degree zero and preserves the negative numerator at degree one. Both are covered by the same component definitions.",
+      "clause": "reduced-rational-components",
+      "conclusion": "The two parity predicates act on the canonical reduced components specified by the frozen manuscript, with the sign of the numerator preserved.",
+      "definitions": "The conditions that the fraction is in lowest terms and that its denominator is positive describe the canonical Rat.num and Rat.den fields. Coprimality is between the absolute numerator and denominator.",
+      "dependencies": "The correspondence uses the reduction and positivity built into Mathlib rationals and the two projections occurring in the frozen conjunction.",
+      "hypotheses": "Lowest terms and positive denominator describe the representation determined by the rational value for every degree. They impose no additional premise on n.",
+      "nonvacuity": "Each rational value has canonical components. For degree zero, numerator one and denominator one explicitly meet the normalization conditions.",
+      "quantifiers": "For each degree n, the same rational value has a uniquely determined signed integer numerator and positive natural denominator.",
+      "scope_and_credit": "The A160627 NAME designates the signed numerator and its CROSSREFS points to A160628 for the denominator. The two objects are attributed to their respective original entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero numerator is one, and the degree-one numerator is negative three. Both fall under the integer oddness predicate.",
+      "clause": "numerator-odd",
+      "conclusion": "Odd on the integer numerator states the first conjecture for every natural degree. It is the first conjunct under the universal binder.",
+      "definitions": "A160627 NAME specifies the numerator of Laguerre(n, 4). The signed canonical numerator of the rational sum is (israelLaguerreAtFour n).num.",
+      "dependencies": "The clause uses the frozen rational sum and integer Odd. The pinned theorem gives this component by taking the first projection at any natural n.",
+      "hypotheses": "The natural degree, the evaluation point four and the canonical rational representation fully specify each numerator in the original sequence.",
+      "nonvacuity": "Degree zero belongs to the quantified domain and gives numerator one. There is no implication premise restricting the domain.",
+      "quantifiers": "The A160627 offset starts at zero. Its all-terms quantifier becomes the natural-number binder over the numerator oddness predicate.",
+      "scope_and_credit": "Robert Israel proposed the A160627 numerator conjecture on 29 March 2018. His 2026 A160627 notice credits Wenlin Zhang and Haobo Ma with the AI-assisted proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has denominator one. The target also uses the same definition for nonintegral values with denominators greater than one.",
+      "clause": "denominator-odd",
+      "conclusion": "Odd on the natural denominator states the second conjecture for every natural degree. It is the second conjunct under the universal binder.",
+      "definitions": "A160628 NAME specifies the denominator of Laguerre(n, 4). The positive canonical denominator of the rational sum is (israelLaguerreAtFour n).den.",
+      "dependencies": "The clause uses the frozen rational sum and natural Odd. The pinned theorem gives this component by taking the second projection at any natural n.",
+      "hypotheses": "The natural degree and the evaluation point four define the value. Canonical rational normalization supplies positivity of the denominator.",
+      "nonvacuity": "The denominator exists and is positive for every natural degree. Degree zero gives denominator one without requiring a separate premise.",
+      "quantifiers": "The all-terms statement for the paired denominator sequence uses the same domain of nonnegative degrees as the shared Laguerre value.",
+      "scope_and_credit": "Robert Israel proposed the A160628 denominator conjecture on 29 March 2018. The theorem of Wenlin Zhang and Haobo Ma proves the denominator clause explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8c51f16a9b475c0f459637d55e187e4cb9caea05e75767d16ea0320def1e80f",
+  "repository": "lean4human/L4H-20261210-165635-C134-IsraelLaguerreFourParity",
+  "reviewer_operation": "site-review-vI9vuUveabtLYMv0qRHI2Kf7VNBNUovU2HTc7cCkg0o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states exactly the conjunction of the two 29 March 2018 all-terms conjectures. A160627 NAME, OFFSET, COMMENTS and PROG fix the value, starting degree and numerator claim. Its CROSSREFS and the archived verbatim A160628 NAME and COMMENTS give the denominator claim. The inclusive rational sum and canonical reduced components supply both definitions. The same universal natural-degree binder covers both conclusions, including degree zero. The later proof credit is separately supported by the A160627 notice and the fixed TrureTuring statement.",
+  "source_digest": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b",
+  "target_id": "proposition"
+}

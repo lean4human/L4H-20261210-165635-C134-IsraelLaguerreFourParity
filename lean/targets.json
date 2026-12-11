@@ -24,6 +24,30 @@
           "value": "这两个 OEIS 数列分别记录同一有理数的既约分子与分母。两者均为奇数等价于每个这样的取值都是 2 进单位。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included and its sole summand has value one because the binomial coefficient, the zeroth power and zero factorial each equal one.",
+        "correspondence": {
+          "conclusion": "For every natural degree, the signed reduced numerator is odd and the positive reduced denominator is odd.",
+          "correspondence": "Finset.range (n + 1) represents the inclusive range from zero to n. The universal binder distributes over the two oddness obligations, giving exactly the two OEIS claims.",
+          "definitions": "The original Mathematica entry names the ordinary Laguerre value at four. The PARI and Magma entries give the same binomial sum used in Lean. Reduced components are Rat.num and Rat.den.",
+          "hypotheses": "The only variable is the nonnegative degree n. Four is the fixed evaluation point, and lowest terms and positive denominator specify the canonical fraction.",
+          "reviewer": "site-review-vI9vuUveabtLYMv0qRHI2Kf7VNBNUovU2HTc7cCkg0o",
+          "scope": "Both Robert Israel conjectures of 29 March 2018 are included. The later credit comes from the A160627 notice and the pinned TrureTuring theorem covers the conjunction.",
+          "source_statement": "The COMMENTS of A160627 and A160628 each state that all terms are odd. The NAME fields specify the numerator and denominator respectively."
+        },
+        "dependencies": "The target uses the Mathlib import shown in the frozen Lean file for rational arithmetic, finite sums, binomial coefficients, factorials and parity. The pinned theorem is the proof reference.",
+        "domains": "Degree and summation index are natural numbers. The value is rational, its numerator is an integer, and its denominator is a positive natural number interpreted as an integer in the source prose.",
+        "evidence": {
+          "audit_sha256": "97328c59f61354b7e9b543aa852c861990054fc2d1df6cf6e5b4fcc25c71344e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8c51f16a9b475c0f459637d55e187e4cb9caea05e75767d16ea0320def1e80f"
+        },
+        "nonvacuity": "Every natural degree determines a finite exact rational sum and canonical reduced components. At zero the pair is (1, 1), and at one the pair is (−3, 1).",
+        "preparer": "site-publication-e4fc1e43020009e2431c0eb5bdb467695d16bb71",
+        "reviewer": "site-review-vI9vuUveabtLYMv0qRHI2Kf7VNBNUovU2HTc7cCkg0o",
+        "source_sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b",
+        "target_digest": "8ab12a4917a28d9c6ca550faecd66b22ad0a797a469f9b0266eb200b4fb88e34"
+      },
       "source": {
         "authors": [
           "Robert Israel"
@@ -34,7 +58,7 @@
         "revision": "e4fc1e43020009e2431c0eb5bdb467695d16bb71",
         "sha256": "c17dc002f30370f42d8b8a832b0688f51ab4298641a0cd01901461a36f74e24b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ab12a4917a28d9c6ca550faecd66b22ad0a797a469f9b0266eb200b4fb88e34"
     }
   }
